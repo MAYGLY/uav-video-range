@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/dalnomer_iz_video.py
+!/dem_luch.py
+!/requirements-dem.txt
