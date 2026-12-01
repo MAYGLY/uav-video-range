@@ -2,7 +2,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
-!/dalnomer_iz_video.py
-!/dem_luch.py
+!/extract_video_range.py
+!/terrain_raycast.py
 !/requirements-dem.txt
 !/LICENSE

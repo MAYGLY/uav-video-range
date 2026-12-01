@@ -7,8 +7,8 @@
 Нужны Python 3.10 или новее и `ffprobe` из комплекта FFmpeg. Укажите путь через `--ffprobe`, если команда недоступна в PATH.
 
 ```sh
-python dalnomer_iz_video.py flight_W.MP4
-python dalnomer_iz_video.py flights --frames
+python extract_video_range.py flight_W.MP4
+python extract_video_range.py flights --frames
 ```
 
 Первая команда сохраняет первый пригодный отсчёт каждой секунды. Вторая рекурсивно обрабатывает файлы с окончаниями `_W.MP4`, `_T.MP4` и `_Z.MP4` и сохраняет отсчёты отдельных пакетов телеметрии. Для экранной записи без дорожки `djmd` программа выводит сообщение и пропускает файл.
@@ -19,7 +19,7 @@ python dalnomer_iz_video.py flights --frames
 
 ```sh
 python -m pip install -r requirements-dem.txt
-python dalnomer_iz_video.py flight_W.MP4 --dem-dir terrain --height-offset 0
+python extract_video_range.py flight_W.MP4 --dem-dir terrain --height-offset 0
 ```
 
 В каталог `terrain` поместите нужные тайлы Copernicus DSM или FABDEM со стандартными именами поставщика. Поддерживается GeoTIFF в EPSG:4326 с привязкой PixelIsPoint или PixelIsArea. Если доступны обе модели, используется Copernicus DSM. Проверьте, какую поверхность описывает выбранная модель. Для сравнения высот задайте поправку к абсолютной высоте БВС в метрах. Значение 0 подходит, когда высоты согласованы. При отсутствии тайла или пересечения с поверхностью поля сверки остаются пустыми.

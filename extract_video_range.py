@@ -29,7 +29,7 @@ def load_tile(directory, lat, lon):
                  f'{la}{lo}_FABDEM_V1-2.tif'):
         path = directory / name
         if path.is_file():
-            from dem_luch import DEM
+            from terrain_raycast import DEM
             return DEM(path)
     return None
 
@@ -175,7 +175,7 @@ def process_video(file, frames=False, ffprobe="ffprobe",
                 tile = (load_tile(dem_dir, math.floor(lat), math.floor(lon))
                         if dem_dir and altitude is not None else None)
                 if tile:
-                    from dem_luch import raycast
+                    from terrain_raycast import raycast
                     res = raycast(tile, lat, lon, altitude + height_offset,
                                   pitch, gimbal_yaw)
                     if res:
