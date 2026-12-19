@@ -4,8 +4,7 @@
 Высота БВС над уровнем моря = высота точки взлёта (по ЦМР или из метаданных)
 + относительная высота.
 
-Поддерживаются тайлы PixelIsPoint и PixelIsArea (стандартные Copernicus DSM
-и FABDEM — PixelIsArea).
+Поддерживаются тайлы PixelIsPoint и PixelIsArea по метаданным растра.
 """
 import math
 
@@ -68,6 +67,19 @@ def raycast(dem, lat, lon, z_abs, pitch, yaw, step=0.5, maxd=3000):
     высота земли, lat, lon) или None, если луч вышел за DEM
     или не нашёл пересечения за maxd метров.
     """
+    if not all(map(math.isfinite, (pitch, yaw, step, maxd, z_abs))) or step <= 0 or maxd <= 0:
+        raise ValueError("Неверные параметры луча")
+    if pitch >= -0.5 or pitch <= -180:
+        return None
+    if pitch == -90:
+        surface = dem.height(lat, lon)
+        if not math.isfinite(surface) or z_abs <= surface:
+            return None
+        return 0.0, z_abs - surface, surface, lat, lon
+    if pitch < -90:
+        # После прохода через надир горизонтальная проекция направлена обратно.
+        pitch = -180 - pitch
+        yaw = (yaw + 180) % 360
     if pitch >= -0.5:
         return None
     tg = math.tan(math.radians(-pitch))
